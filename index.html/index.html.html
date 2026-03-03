@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐾 통영 1박2일 반려견 동반 여행 가이드</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-deep: #0a1628;
+            --ocean-mid: #132b4d;
+            --ocean-light: #1a4a7a;
+            --teal: #17a2b8;
+            --teal-light: #20c9e0;
+            --coral: #e8735a;
+            --coral-light: #f09a88;
+            --sand: #f5e6d3;
+            --sand-light: #faf3eb;
+            --gold: #d4a843;
+            --gold-light: #edc564;
+            --white: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-mid: #4a4a6a;
+            --text-light: #8a8aaa;
+            --day1-color: #17a2b8;
+            --day2-color: #e8735a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--ocean-deep);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a1628 0%, #132b4d 30%, #1a4a7a 60%, #17a2b8 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(23,162,184,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(232,115,90,0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(212,168,67,0.1) 0%, transparent 50%);
+        }
+
+        .hero-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: -10%;
+            width: 120%;
+            height: 100px;
+            border-radius: 50% 50% 0 0;
+            animation: waveMove 6s ease-in-out infinite;
+        }
+
+        .wave:nth-child(1) { background: rgba(245,230,211,0.15); animation-delay: 0s; height: 80px; }
+        .wave:nth-child(2) { background: rgba(245,230,211,0.1); animation-delay: -2s; height: 100px; bottom: -10px; }
+        .wave:nth-child(3) { background: rgba(245,230,211,0.08); animation-delay: -4s; height: 120px; bottom: -20px; }
+
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(-2%); }
+            50% { transform: translateX(2%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(135deg, var(--teal-light), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 24px;
+            height: 24px;
+            border-right: 2px solid rgba(255,255,255,0.5);
+            border-bottom: 2px solid rgba(255,255,255,0.5);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(12px); }
+        }
+
+        /* ===== OVERVIEW SECTION ===== */
+        .overview {
+            background: var(--sand-light);
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .section-desc {
+            color: var(--text-mid);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .overview-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .overview-card:hover { transform: translateY(-4px); }
+
+        .overview-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .overview-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .overview-card p {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+
+        /* ===== ROUTE MAP ===== */
+        .route-section {
+            background: var(--ocean-deep);
+            padding: 5rem 2rem;
+            color: var(--white);
+        }
+
+        .route-section .section-label { color: var(--gold-light); }
+        .route-section .section-title { color: var(--white); }
+        .route-section .section-desc { color: rgba(255,255,255,0.6); }
+
+        .route-visual {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .route-day {
+            margin-bottom: 2.5rem;
+        }
+
+        .route-day:last-child { margin-bottom: 0; }
+
+        .route-day-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .route-day-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .day1-badge { background: var(--day1-color); }
+        .day2-badge { background: var(--day2-color); }
+
+        .route-day-title {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .route-stops {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            align-items: center;
+        }
+
+        .route-stop {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+
+        .route-stop:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .stop-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .d1-1 { background: rgba(23,162,184,1); }
+        .d1-2 { background: rgba(23,162,184,0.8); }
+        .d1-3 { background: rgba(23,162,184,0.65); }
+        .d1-4 { background: rgba(23,162,184,0.5); }
+        .d2-1 { background: rgba(232,115,90,1); }
+        .d2-2 { background: rgba(232,115,90,0.8); }
+        .d2-3 { background: rgba(232,115,90,0.65); }
+        .d2-4 { background: rgba(232,115,90,0.5); }
+
+        .stop-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .route-arrow {
+            color: rgba(255,255,255,0.3);
+            font-size: 1.2rem;
+            padding: 0 4px;
+        }
+
+        .route-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 1.5rem 0;
+        }
+
+        /* ===== DAY SECTIONS ===== */
+        .day-section {
+            padding: 5rem 2rem;
+        }
+
+        .day-section.day1 { background: var(--white); }
+        .day-section.day2 { background: var(--sand-light); }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 3rem;
+        }
+
+        .day-number {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .day1 .day-number { color: var(--teal); }
+        .day2 .day-number { color: var(--coral); }
+
+        .day-info h2 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .day-info p {
+            color: var(--text-mid);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* ===== SPOT CARD ===== */
+        .spot-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .spot-card:hover { transform: translateY(-4px); }
+
+        .spot-card:nth-child(even) { direction: rtl; }
+        .spot-card:nth-child(even) > * { direction: ltr; }
+
+        .spot-image {
+            position: relative;
+            min-height: 360px;
+            overflow: hidden;
+        }
+
+        .spot-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0; left: 0;
+            transition: transform 0.6s ease;
+        }
+
+        .spot-card:hover .spot-image img {
+            transform: scale(1.05);
+        }
+
+        .spot-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spot-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .spot-pet-badge {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pet-ok { color: #28a745; }
+        .pet-caution { color: #ffc107; }
+        .pet-no { color: #dc3545; }
+
+        .spot-content {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .spot-time-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .day1-section .spot-time-label { color: var(--teal); }
+        .day2-section .spot-time-label { color: var(--coral); }
+
+        .spot-name {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .spot-desc {
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .spot-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .info-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        .info-text {
+            font-size: 0.8rem;
+            color: var(--text-mid);
+            line-height: 1.5;
+        }
+
+        .info-text strong {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 2px;
+        }
+
+        /* ===== PET TIPS ===== */
+        .pet-tips-section {
+            background: linear-gradient(135deg, #132b4d 0%, #1a4a7a 100%);
+            padding: 5rem 2rem;
+            color: var(--white);
+        }
+
+        .pet-tips-section .section-label { color: var(--gold-light); }
+        .pet-tips-section .section-title { color: var(--white); }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .tip-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-card p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--ocean-deep);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer p {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .footer .highlight {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .spot-card {
+                grid-template-columns: 1fr;
+            }
+            .spot-card:nth-child(even) { direction: ltr; }
+            .spot-image { min-height: 260px; }
+            .spot-info-grid { grid-template-columns: 1fr; }
+            .route-stops { flex-direction: column; align-items: flex-start; }
+            .route-arrow { transform: rotate(90deg); padding: 4px 0; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🐾 PET FRIENDLY TRAVEL GUIDE</div>
+            <h1>
+                동양의 나폴리
+                <span>통영 1박 2일</span>
+            </h1>
+            <p class="hero-sub">
+                40대 부부와 사랑스러운 반려견이 함께하는<br>
+                바다와 예술의 도시, 통영 완벽 가이드
+            </p>
+            <div class="hero-tags">
+                <span class="hero-tag">🚗 자가용 여행</span>
+                <span class="hero-tag">🐕 반려견 동반</span>
+                <span class="hero-tag">👫 40대 부부</span>
+                <span class="hero-tag">🌊 1박 2일</span>
+            </div>
+        </div>
+        <div class="scroll-indicator"><span></span></div>
+    </section>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="overview">
+        <div class="container">
+            <div class="section-label">━━ TRIP OVERVIEW</div>
+            <h2 class="section-title">여행 개요</h2>
+            <p class="section-desc">
+                한려수도의 중심, 통영은 바다와 산, 역사와 예술이 어우러진 도시입니다.
+                반려견과 함께 자가용으로 편하게 이동하며 즐기는 1박 2일 코스를 소개합니다.
+            </p>
+            <div class="overview-grid">
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">📅</div>
+                    <h3>일정</h3>
+                    <p>1박 2일<br>총 8개 스팟</p>
+                </div>
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">🚗</div>
+                    <h3>이동수단</h3>
+                    <p>자가용<br>총 이동거리 약 25km</p>
+                </div>
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">🐾</div>
+                    <h3>반려견</h3>
+                    <p>전 코스 동반 가능<br>이동장·목줄 필수</p>
+                </div>
+                <div class="overview-card fade-in">
+                    <div class="overview-icon">💰</div>
+                    <h3>예상 비용</h3>
+                    <p>약 25~35만원<br>(숙박 별도)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ROUTE MAP ===== -->
+    <section class="route-section">
+        <div class="container">
+            <div class="section-label">━━ ROUTE MAP</div>
+            <h2 class="section-title">여행 경로</h2>
+            <p class="section-desc">번호 순서대로 이동하며, Day 1은 청록색, Day 2는 코랄색으로 구분됩니다.<br>색상이 진할수록 일정 초반, 연할수록 후반 코스입니다.</p>
+
+            <div class="route-visual">
+                <div class="route-day">
+                    <div class="route-day-header">
+                        <div class="route-day-badge day1-badge">D1</div>
+                        <div class="route-day-title">Day 1 — 미륵산에서 바다까지</div>
+                    </div>
+                    <div class="route-stops">
+                        <div class="route-stop">
+                            <div class="stop-number d1-1">❶</div>
+                            <div class="stop-name">통영케이블카 · 미륵산</div>
+                        </div>
+                        <span class="route-arrow">→</span>
+                        <div class="route-stop">
+                            <div class="stop-number d1-2">❷</div>
+                            <div class="stop-name">동피랑 벽화마을</div>
+                        </div>
+                        <span class="route-arrow">→</span>
+                        <div class="route-stop">
+                            <div class="stop-number d1-3">❸</div>
+                            <div class="stop-name">통영 중앙시장</div>
+                        </div>
+                        <span class="route-arrow">→</span>
+                        <div class="route-stop">
+                            <div class="stop-number d1-4">❹</div>
+                            <div class="stop-name">강구안 문화마당</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-divider"></div>
+
+                <div class="route-day">
+                    <div class="route-day-header">
+                        <div class="route-day-badge day2-badge">D2</div>
+                        <div class="route-day-title">Day 2 — 공원 산책과 일몰</div>
+                    </div>
+                    <div class="route-stops">
+                        <div class="route-stop">
+                            <div class="stop-number d2-1">❺</div>
+                            <div class="stop-name">이순신공원</div>
+                        </div>
+                        <span class="route-arrow">→</span>
+                        <div class="route-stop">
+                            <div class="stop-number d2-2">❻</div>
+                            <div class="stop-name">서피랑 99계단</div>
+                        </div>
+                        <span class="route-arrow">→</span>
+                        <div class="route-stop">
+                            <div class="stop-number d2-3">❼</div>
+                            <div class="stop-name">남망산 조각공원</div>
+                        </div>
+                        <span class="route-arrow">→</span>
+                        <div class="route-stop">
+                            <div class="stop-number d2-4">❽</div>
+                            <div class="stop-name">달아공원 (일몰)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROUTE LEGEND -->
+            <div style="margin-top:2rem; display:flex; gap:2rem; flex-wrap:wrap; justify-content:center;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="display:flex; gap:3px;">
+                        <div style="width:24px;height:8px;border-radius:4px;background:rgba(23,162,184,1);"></div>
+                        <div style="width:24px;height:8px;border-radius:4px;background:rgba(23,162,184,0.7);"></div>
+                        <div style="width:24px;height:8px;border-radius:4px;background:rgba(23,162,184,0.4);"></div>
+                    </div>
+                    <span style="font-size:0.8rem;color:rgba(255,255,255,0.6);">Day 1 경로 (진→연)</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="display:flex; gap:3px;">
+                        <div style="width:24px;height:8px;border-radius:4px;background:rgba(232,115,90,1);"></div>
+                        <div style="width:24px;height:8px;border-radius:4px;background:rgba(232,115,90,0.7);"></div>
+                        <div style="width:24px;height:8px;border-radius:4px;background:rgba(232,115,90,0.4);"></div>
+                    </div>
+                    <span style="font-size:0.8rem;color:rgba(255,255,255,0.6);">Day 2 경로 (진→연)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DAY 1 ===== -->
+    <section class="day-section day1 day1-section">
+        <div class="container">
+            <div class="day-header">
+                <div class="day-number">01</div>
+                <div class="day-info">
+                    <h2>미륵산에서 바다까지</h2>
+                    <p>케이블카 · 벽화마을 · 시장 · 문화마당</p>
+                </div>
+            </div>
+
+            <!-- SPOT 1 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNG3DFtM7czaCq3hfb1gXpVE5ScRvw36dGQmlVbeDF5NVOddZzCLE36zEmhVYGeKrQW1E8T_18wQb1idBlCYBtjF6PLQbxvy4YuFS-XOdh_hNWh_N-xyIC0fx1Gkr0hiQekCrXq6Pos9OQMiGQ=s4800-w800-h600" alt="통영케이블카" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#17a2b8,#0a1628)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d1-1">❶</div>
+                        <div class="spot-pet-badge pet-ok">🐾 동반가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">10:00 ~ 12:00</div>
+                    <h3 class="spot-name">통영케이블카 · 미륵산</h3>
+                    <p class="spot-desc">
+                        한려수도의 비경을 한눈에 담을 수 있는 통영 대표 관광지입니다.
+                        케이블카를 타고 미륵산 정상 근처까지 오르면 다도해의 섬들이 보석처럼 펼쳐집니다.
+                        10kg 이하 반려견은 이동장 지참 시 무료로 탑승 가능합니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 발개로 205
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                1544-3303
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간</strong>
+                                매일 10:00~17:00<br>
+                                <span style="font-size:0.72rem;color:var(--text-light);">매월 2·4주 월요일 휴장</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>이용요금</strong>
+                                왕복 대인 14,000원<br>
+                                반려동물 무료
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                10kg 이하, 이동장 필수<br>
+                                1인당 1마리 동반
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                주차장 있음 (유료)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPOT 2 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNE3uCpNKErg-kcK6N5I5M8AR2xjFZWWLctj6KlpSMeSnjymPIrQR9PGEpStca8yeDSN-F3wNuDF6tuzzW2wEMLq1yBrxYwCZjkXj7KHC97GIXMA3NaspeY6KajOLRDMdmmgy3pqGILi1ZzLyQ=s4800-w800-h600" alt="동피랑 벽화마을" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#17a2b8,#1a4a7a)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d1-2">❷</div>
+                        <div class="spot-pet-badge pet-ok">🐾 동반가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">12:30 ~ 14:00</div>
+                    <h3 class="spot-name">동피랑 벽화마을</h3>
+                    <p class="spot-desc">
+                        '동쪽 벼랑'이라는 뜻의 동피랑은 2007년부터 지역 주민과 예술가들이 협력하여
+                        벽면을 화려한 그림으로 장식한 마을입니다.
+                        좁은 골목을 따라 걷다 보면 통영항과 다도해가 한눈에 내려다보이는 포토스팟이 곳곳에 숨어 있습니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 동피랑1길 6-18
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                055-642-3400
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간</strong>
+                                24시간 · 연중무휴
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>이용요금</strong>
+                                무료
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                모든 견종 동반 가능<br>
+                                목줄·배변봉투 필수
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                마을 아래 공영주차장
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPOT 3 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNECHAeebNEOgMGBNpBbW9_LPIxtDw9_E2DuxiYdILJjn0uMzmh7VhjvucysAv2_dhDnQKamTrtcn-BX05CJS__1SKzD5v4oVQfQgSXf5Ty4gFf_7aXCVfw052UwTo-gbU0PVCetLnpPoG1BLA=s4800-w800-h600" alt="통영 중앙시장" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#17a2b8,#132b4d)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d1-3">❸</div>
+                        <div class="spot-pet-badge pet-caution">⚠️ 외부만 가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">14:00 ~ 15:30</div>
+                    <h3 class="spot-name">통영 중앙전통시장</h3>
+                    <p class="spot-desc">
+                        400년 역사의 통영 대표 전통시장입니다. 활어특화거리, 건어물거리, 꿀빵거리 등
+                        구역별 특화거리가 조성되어 있으며, 싱싱한 해산물을 저렴하게 즐길 수 있습니다.
+                        시장 내부는 반려견 동반이 어려우니 번갈아가며 방문하는 것을 추천합니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 중앙시장1길 14-16
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                055-649-5225
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간</strong>
+                                매일 08:30~21:30<br>
+                                <span style="font-size:0.72rem;color:var(--text-light);">점포별 운영시간 상이</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>추천 먹거리</strong>
+                                충무김밥, 꿀빵, 활어회<br>
+                                멍게비빔밥, 굴요리
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                시장 내부 동반 불가<br>
+                                외부 구경은 가능
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                중앙 공영주차장<br>
+                                기본 10분 무료
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPOT 4 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNHVkVfeWWMBoAb6twDS7wvGLRjRGnBWJoS8UJtnAZ4DCU-8expvyLlezcnlSGtXm6nKMeeqeCnBpo5WErA6H-baQSOkQ0joHZ9gOdjP8NAr7qs4BjJo-Uu1A7pP07KCPfsiEOwkMJXWiwXc=s4800-w800-h600" alt="강구안 문화마당" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#0a1628,#17a2b8)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d1-4">❹</div>
+                        <div class="spot-pet-badge pet-ok">🐾 동반가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">15:30 ~ 17:00</div>
+                    <h3 class="spot-name">강구안 문화마당</h3>
+                    <p class="spot-desc">
+                        통영항 강구안에 위치한 문화 공간으로, 임진왜란 당시 이순신 장군이 활약했던
+                        거북선과 판옥선이 복원 전시되어 있습니다.
+                        넓은 광장에서 반려견과 산책하며 통영의 역사를 느낄 수 있는 곳입니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 중앙동 122-2
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                055-650-0580
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간</strong>
+                                24시간 · 연중무휴
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>이용요금</strong>
+                                무료
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                야외 전체 동반 가능<br>
+                                목줄 필수
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                중앙시장 주차장 연결
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ACCOMMODATION ===== -->
+    <section style="background: linear-gradient(135deg, var(--ocean-mid) 0%, var(--ocean-light) 100%); padding: 4rem 2rem; text-align:center; color:var(--white);">
+        <div class="container">
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🌙</div>
+            <h2 style="font-family:'Nanum Myeongjo',serif; font-size:1.8rem; font-weight:700; margin-bottom:1rem;">숙박 — 애견 동반 펜션 추천</h2>
+            <p style="color:rgba(255,255,255,0.7); line-height:1.8; max-width:600px; margin:0 auto 1.5rem;">
+                통영에는 반려견 동반 가능한 펜션이 다양합니다.
+                실내외 애견 운동장을 갖춘 곳이 많으니 미리 예약하세요.
+            </p>
+            <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:2rem; display:inline-block; text-align:left; max-width:500px; width:100%;">
+                <h3 style="font-size:1.1rem; margin-bottom:0.75rem;">🏨 하하호호프렌드 펜션</h3>
+                <p style="font-size:0.85rem; color:rgba(255,255,255,0.7); line-height:1.8; margin-bottom:1rem;">
+                    실내외 애견운동장 완비 · 바베큐 공간 · 바다 조망<br>
+                    모든 반려동물 동반 가능 · 친절한 운영
+                </p>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.8rem; color:rgba(255,255,255,0.6);">
+                    <div>📍 통영시 풍화리 일대</div>
+                    <div>📞 예약사이트 참조</div>
+                    <div>🐕 모든 견종 환영</div>
+                    <div>🅿️ 무료 주차</div>
+                </div>
+            </div>
+            <p style="margin-top:1.5rem; font-size:0.8rem; color:rgba(255,255,255,0.4);">
+                * Airbnb, 야놀자, 여기어때 등에서 "통영 애견동반" 검색으로 더 많은 숙소를 확인하세요
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== DAY 2 ===== -->
+    <section class="day-section day2 day2-section">
+        <div class="container">
+            <div class="day-header">
+                <div class="day-number">02</div>
+                <div class="day-info">
+                    <h2>공원 산책과 일몰</h2>
+                    <p>이순신공원 · 서피랑 · 남망산 · 달아공원</p>
+                </div>
+            </div>
+
+            <!-- SPOT 5 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNHn6lFr4zwBzb020pnZCtOkavwaX9ZZS0mZc-U6HuYTNTYj2gW4ht9RjxHKfFJYBRPELK-KGrZNM1G2z1t_5tXx-4wLf8D7jPGvY7g2tRf3Qt8sfGh5iVq4CnVlM4e62ly1jP9bnGWm_PaiZQ=s4800-w800-h600" alt="이순신공원" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#e8735a,#0a1628)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d2-1">❺</div>
+                        <div class="spot-pet-badge pet-ok">🐾 동반가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">09:00 ~ 11:00</div>
+                    <h3 class="spot-name">이순신공원</h3>
+                    <p class="spot-desc">
+                        한산대첩의 승전을 기념하는 공원으로, 높이 17.3m의 이순신 장군 동상이
+                        한산도 앞바다를 바라보고 있습니다.
+                        해안 수변데크길과 수국 산책로, 무장애나눔길이 잘 조성되어 있어
+                        반려견 전용 화장실까지 갖추고 있는 펫프렌들리 공원입니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 정량동 688-1
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                055-642-4737
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간</strong>
+                                24시간 · 연중무휴
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>이용요금</strong>
+                                무료
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                모든 견종 동반 가능<br>
+                                반려견 전용 화장실 있음
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                입구 공영주차장 (유료)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPOT 6 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNH_htMH7IIWkrk2RY2BZmcFO4hmV_MbAENddB5v8GPJ1BgJL1OYuD-Jyh-CdIOmvhgOot84pf4VCUFelGduOFD5IvqCLjsvvWSn_JALkN19ok1Tl9kz4NCgA5DoKA22naNgp7j4opIn54cygl8=s4800-w800-h600" alt="서피랑 99계단" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#e8735a,#1a4a7a)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d2-2">❻</div>
+                        <div class="spot-pet-badge pet-ok">🐾 동반가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">11:30 ~ 13:00</div>
+                    <h3 class="spot-name">서피랑 99계단</h3>
+                    <p class="spot-desc">
+                        서피랑 마을로 올라가는 99개의 계단에는 아름다운 그림과 시 구절들이
+                        곳곳에 장식되어 있습니다. 정상까지 오르면 서포루 전망대에서
+                        통영 시내와 바다가 한눈에 들어오는 절경을 만날 수 있습니다.
+                        계절에 따라 유채꽃과 국화가 반겨줍니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 서호동 8-2
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                055-650-0580<br>
+                                (통영시 관광과)
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간</strong>
+                                상시 개방 · 연중무휴
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>이용요금</strong>
+                                무료
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                동반 가능 · 목줄 필수<br>
+                                계단 구간 주의
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                서호동 주변 주차장
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPOT 7 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNG0QyGVzJpRaqHW6Nra5aZhOeItX5k9l8oGcUUAviDmwHHCkEjqiOschaUf1CcZZRI9J8tuybE2f_fU3FcDwDfDr_pyfTLw8kSFsnTeBpEjc8VzbeTYPiw0t5ymkr7ObdFX5cLPnvn-xvN7BQ=s4800-w800-h600" alt="남망산 조각공원" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#e8735a,#132b4d)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d2-3">❼</div>
+                        <div class="spot-pet-badge pet-ok">🐾 동반가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">13:30 ~ 15:00</div>
+                    <h3 class="spot-name">남망산 조각공원</h3>
+                    <p class="spot-desc">
+                        남망산 자락에 자리한 공원으로 자연과 예술이 조화를 이루는 공간입니다.
+                        바다를 배경으로 15점의 국제 조각 작품이 배치되어 있어
+                        산책하며 예술을 감상할 수 있습니다.
+                        야간에는 디피랑(Dpirang) 빛 축제가 열립니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 남망공원길 29
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                1544-3303
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간 (조각공원)</strong>
+                                상시 개방 · 무료<br>
+                                <span style="font-size:0.72rem;color:var(--text-light);">디피랑: 19:30~21:30 (수요일 휴무)</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>이용요금</strong>
+                                조각공원 무료<br>
+                                디피랑 대인 15,000원
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                조각공원 동반 가능<br>
+                                경사 구간 주의
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                남망산 주차장 이용
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPOT 8 -->
+            <div class="spot-card fade-in">
+                <div class="spot-image">
+                    <img src="https://lh3.googleusercontent.com/place-photos/AL8-SNH0q_-4TMf14tvUikUTTKhM49KLVcTQgz3yMrgsOKpjfmfFi5XWJv6HyR5ypBQo2IBvuqRXnC136KdJzDBIfkyp_u8ZCdiNdyo8aFiQGF180CvaffSoWSQ5CknBEBlpWmU7fbNz0iAYyz3d=s4800-w800-h600" alt="달아공원 일몰" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#d4a843,#e8735a)'">
+                    <div class="spot-badge">
+                        <div class="spot-num d2-4">❽</div>
+                        <div class="spot-pet-badge pet-ok">🐾 동반가능</div>
+                    </div>
+                </div>
+                <div class="spot-content">
+                    <div class="spot-time-label">16:30 ~ 18:30 (일몰)</div>
+                    <h3 class="spot-name">달아공원</h3>
+                    <p class="spot-desc">
+                        통영 최고의 일몰 명소로, 남해안 다도해와 어우러진 낙조가 장관입니다.
+                        주차장에서 10분이면 전망대에 도달할 수 있어
+                        반려견과 함께 편하게 다녀올 수 있습니다.
+                        1박 2일 여행의 완벽한 마무리 코스입니다.
+                    </p>
+                    <div class="spot-info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>주소</strong>
+                                경남 통영시 산양읍<br>
+                                산양일주로 1115
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-text">
+                                <strong>연락처</strong>
+                                055-650-5376
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-text">
+                                <strong>운영시간</strong>
+                                24시간 · 연중무휴
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💰</div>
+                            <div class="info-text">
+                                <strong>이용요금</strong>
+                                무료
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🐕</div>
+                            <div class="info-text">
+                                <strong>반려견 정보</strong>
+                                동반 가능 · 목줄 필수<br>
+                                완만한 산책로
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">🅿️</div>
+                            <div class="info-text">
+                                <strong>주차</strong>
+                                주차장 있음 (유료)<br>
+                                일몰 시간대 혼잡
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PET TIPS ===== -->
+    <section class="pet-tips-section">
+        <div class="container">
+            <div class="section-label">━━ PET TRAVEL TIPS</div>
+            <h2 class="section-title">🐾 반려견 동반 여행 TIP</h2>
+
+            <div class="tips-grid">
+                <div class="tip-card fade-in">
+                    <h3>🧳 필수 준비물</h3>
+                    <p>이동장(케이블카 탑승용), 리드줄(1.5m 이내), 배변봉투, 식수·간식, 물그릇, 입마개(대형견), 반려동물 등록증</p>
+                </div>
+                <div class="tip-card fade-in">
+                    <h3>🍽️ 식사 팁</h3>
+                    <p>중앙시장 인근 테라스석 있는 카페·식당에서 반려견 동반 식사 가능합니다. 시장 내부는 번갈아 방문하세요. 해산물 포장 후 숙소에서 즐기는 것도 추천!</p>
+                </div>
+                <div class="tip-card fade-in">
+                    <h3>🚗 차량 이동</h3>
+                    <p>각 관광지 간 이동거리 5~15분으로 짧습니다. 주차장은 대부분 유료이며, 주말에는 일찍 방문하는 것이 좋습니다. 달아공원은 시내에서 약 20분 소요됩니다.</p>
+                </div>
+                <div class="tip-card fade-in">
+                    <h3>⚠️ 주의사항</h3>
+                    <p>케이블카 탑승 시 이동장 필수 (10kg 이하만 가능). 동피랑·서피랑은 경사가 있어 대형견과 함께할 때 유의하세요. 여름철 아스팔트 화상에 주의하세요.</p>
+                </div>
+                <div class="tip-card fade-in">
+                    <h3>🏥 비상연락처</h3>
+                    <p>통영시 관광안내: 055-650-0580<br>통영 동물병원(검색 추천)<br>가까운 24시 동물병원: 거제·진주 지역 확인 필요</p>
+                </div>
+                <div class="tip-card fade-in">
+                    <h3>📋 펫티켓</h3>
+                    <p>리드줄은 항상 짧게 유지하고, 배변은 즉시 처리해 주세요. 다른 관광객과 반려동물에게 양보하며, 좁은 골목에서는 안아서 이동하면 좋습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size:1.5rem; margin-bottom:1rem;">🐾 🌊</p>
+            <p>
+                <span class="highlight">통영 1박2일 반려견 동반 여행 가이드</span><br>
+                운영시간 및 요금은 현지 사정에 따라 변동될 수 있으니 방문 전 반드시 확인하세요.<br>
+                반려견 동반 정보는 수시로 변경될 수 있습니다.<br><br>
+                <span style="font-size:0.75rem;">Made with ❤️ for 민환님의 통영 여행</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== SCROLL ANIMATION ===== -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
